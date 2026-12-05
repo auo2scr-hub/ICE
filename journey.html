@@ -1,0 +1,1109 @@
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>איוונט הקרח</title>
+        <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/14262/14262152.png">
+
+    <style>
+/* סטיילים כלליים */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    background-image: url('https://cdn.glitch.global/b4692355-832d-4a06-91db-2ffed137fcf2/4fa4d199-6459-42f4-bf09-cf84c3f71e07.image.png?v=1722417298631');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.row, .split-path, .column {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.row-with-small-circles {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: rgba(173, 216, 230, 0.8);
+    position: relative;
+}
+
+.button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.small-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    position: relative;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.row:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+.split-path {
+    justify-content: space-between;
+    width: 100%;
+}
+
+.diagonal {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.diagonal.left .small-circle:nth-child(1) {
+    top: 0;
+    right: 0;
+}
+
+.diagonal.left .small-circle:nth-child(2) {
+    top: 15px;
+    right: 30px;
+}
+
+.diagonal.left .small-circle:nth-child(3) {
+    top: 30px;
+    right: 60px;
+}
+
+.diagonal.right .small-circle:nth-child(1) {
+    top: 0;
+    right: 6px;
+}
+
+.diagonal.right .small-circle:nth-child(2) {
+    top: 15px;
+    right: -25px;
+}
+
+.diagonal.right .small-circle:nth-child(3) {
+    top: 30px;
+    right: -52px;
+}
+
+.after-split {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.circle.large {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 40px;
+}
+
+.after-split .circle.large#left1 {
+    left: -100px;
+}
+
+.after-split .circle.large#left2 {
+    left: -50px;
+}
+
+.after-split .circle.large#left3 {
+    left: 0;
+}
+
+.after-split .circle.large#right1 {
+    right: -100px;
+}
+
+.after-split .circle.large#right2 {
+    right: -50px;
+}
+
+.after-split .circle.large#right3 {
+    right: 0;
+}
+
+.circle img {
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.circle-text {
+    position: absolute;
+    top: 10px;
+    text-align: right;
+    right: -32px;
+    width: 100%;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    padding: 4px 50px;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: black;
+}
+
+li {
+    float: right;
+}
+
+li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 14px;
+    text-decoration: none;
+}
+
+.text-section {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.circle img.small-image {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    bottom: 70px;
+    left: 10px;
+}
+
+.circle img.main-image {
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+    position: absolute;
+    bottom: 40px;
+}
+
+.circle-content {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.circle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.container {
+    position: relative;
+    height: 100vh;
+    border: 1px solid #ddd;
+    padding: 20px;
+}
+
+.circle-row {
+    position: absolute;
+    top: 148px;
+    left: -579px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.top-left-text {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 200px;
+    height: auto;
+    color: #f5efef;
+    font-weight: bold;
+    font-size: 14px;
+    background-color: #ffa087;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    direction: rtl;
+    text-align: right;
+}
+
+.top-left-text.second {
+    top: 170px;
+}
+
+.top-left-text.third {
+    top: 270px;
+}
+
+.button2 {
+    position: absolute;
+    top: 383px;
+    right: 744px;
+    padding: 5px 7px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+
+/* מדיה קווריז להתאמה לגדלי מסך שונים */
+
+/* מסך קטן מאוד - סמארטפונים */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .circle {
+        width: 80px;
+        height: 80px;
+    }
+
+    .circle.large {
+        width: 100px;
+        height: 100px;
+    }
+
+    .button {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .top-left-text {
+        width: 150px;
+        font-size: 12px;
+    }
+
+    .button2 {
+        font-size: 8px;
+        padding: 4px 6px;
+    }
+
+    #skip-button {
+        font-size: 8px;
+        padding: 4px 6px;
+    }
+
+    .text-section {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .circle-content {
+        font-size: 12px;
+        gap: 3px;
+    }
+
+    .circle img.small-image {
+        width: 20px;
+        height: 20px;
+    }
+
+    .circle img.main-image {
+        width: 40%;
+        height: 40%;
+    }
+}
+
+/* מסך קטן - טאבלטים וגדולים יותר */
+@media (max-width: 768px) {
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .circle.large {
+        width: 110px;
+        height: 110px;
+    }
+
+    .button {
+        font-size: 15px;
+        padding: 9px 18px;
+    }
+
+    .top-left-text {
+        width: 180px;
+        font-size: 13px;
+    }
+
+    .button2 {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+
+    #skip-button {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+
+    .text-section {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    .circle-content {
+        font-size: 13px;
+        gap: 4px;
+    }
+
+    .circle img.small-image {
+        width: 24px;
+        height: 24px;
+    }
+
+    .circle img.main-image {
+        width: 45%;
+        height: 45%;
+    }
+}
+
+/* מסך בינוני - מחשבים ניידים וגדולים יותר */
+@media (max-width: 1024px) {
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .circle.large {
+        width: 110px;
+        height: 110px;
+    }
+
+    .button {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+    .top-left-text {
+        width: 200px;
+        font-size: 14px;
+    }
+}
+#try-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px
+}
+      
+#try-button:hover {
+    background-color: #1976D2;
+}
+      #skip-button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 7px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+    display: none;
+  position: absolute;
+        width: 14px
+
+  }
+
+#skip-button:hover {
+    background-color: #d32f2f;
+}
+    </style>
+  </head>
+  <body>
+    
+    <div class="path">
+      <div class="row">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/items/gold.png"
+            alt="תמונה 1"
+          />
+          <p class="circle-text" style="color: #00bd18">!שלב הושלם</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/190/190411.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+      </div>
+      <div class="column">
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+      </div>
+<div class="row">
+    <div class="circle">
+        <img
+            src="https://www.pokeisrael.net/images/items/box2.png"
+            alt="תמונה 2"
+        />
+        <p class="circle-text" style="color: #00cddb">10/10 הושגו</p>
+        <img
+            src="https://cdn-icons-png.flaticon.com/128/13114/13114870.png"
+            alt="תמונה קטנה"
+            class="small-image"
+        />
+            <a href="#" class="button2" id="try-button" onclick="showMessage()">נסה</a>
+
+    </div>
+</div>
+
+      
+      
+      <div class="column">
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+      </div>
+      <div class="row">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/items/Attack%20Ring.png"
+            alt="תמונה 3"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+      </div>
+      <div class="column">
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+      </div>
+      <div class="row">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/rings/S-Def-Ring.png"
+            alt="תמונה של פיצול"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+      </div>
+      <div class="split-path">
+        <div class="column diagonal left">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle">
+            <img
+              src="https://www.pokeisrael.net/images/items/box4.png"
+              alt="תמונה שמאלית"
+            />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src=" https://www.pokeisrael.net/images/rings/Life-Ring.png "
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src=" https://www.pokeisrael.net/images/rings/Speed-Ring.png "
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="column diagonal right">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle" style="left: 20px">
+            <img
+              src="https://www.pokeisrael.net/images/items/box3.png"
+              alt="תמונה ימנית"
+            />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src="https://www.pokeisrael.net/images/items/Silver%20Key.jpg"
+                alt="תמונה ימנית"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src="https://www.pokeisrael.net/images/icons/coin.png"
+                alt="תמונה ימנית"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+      </div>
+
+      <div class="row row-with-small-circles">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/rings/Attack-Ring.png"
+            alt="תמונה של עיגול נוסף"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+        <div class="column">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+        </div>
+      </div>
+      <div class="circle-container">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/rings/S-Atk-Ring.png"
+            alt="תמונה של חזרה לדרך הראשית"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+           <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+         <div class="row">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/rings/S-Def-Ring.png"
+            alt="תמונה של פיצול"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+      </div>
+      <div class="split-path">
+        <div class="column diagonal left">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle">
+            <img
+              src="https://cbox.im/i/GaPKr.png"
+              alt="תמונה שמאלית"
+            />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src="https://www.pokeisrael.net/images/items/Lost%20Ring.png"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+       
+      
+        </div>
+        <div class="column diagonal right">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle" style="left: 20px">
+            <img
+              src="https://cbox.im/i/6Expt.png"
+              alt="תמונה ימנית"
+            />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+          <div class="column">
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+            <div class="small-circle"></div>
+          </div>
+          <div class="row">
+            <div class="circle">
+              <img
+                src="https://www.pokeisrael.net/images/items/redOdemRing.png"
+                alt="תמונה ימנית"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+      
+      
+        </div>
+      </div>
+        
+         <div class="column">
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+        <div class="small-circle"></div>
+      </div>
+
+      <div class="row row-with-small-circles">
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/items/Diamond%20Ring.png"
+            alt="תמונה של עיגול נוסף"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+        
+        <div class="column">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+        </div>
+        
+        <div class="circle">
+          <img
+            src="https://www.pokeisrael.net/images/items/Defence%20Stone.png"
+            alt="תמונה של עיגול נוסף חדש"
+          />
+          <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+            alt="תמונה קטנה"
+            class="small-image"
+          />
+        </div>
+      </div>
+      
+      <div class="split-path">
+        <div class="column diagonal left">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle">
+            <img src="https://media.discordapp.net/attachments/714872125017817170/774360712037400576/Frozen_Zamazenta_Shiny_Frontside_2.gif?ex=66bbb99c&is=66ba681c&hm=9a8e08dad95a45cad7891ac12fba1179eb52583548685ba01a5d6c07fb1ea73c&=&width=375&height=187" alt="תמונה שמאלית" />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+        </div>
+        <div class="column diagonal right">
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="small-circle"></div>
+          <div class="circle" style="left: 20px">
+            <img
+              src="https://i.postimg.cc/wxQ80nf2/question-mark-poster.png"
+              alt="תמונה ימנית"
+            />
+            <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+              alt="תמונה קטנה"
+              class="small-image"
+            />
+          </div>
+
+          <div class="circle-row">
+            <div class="circle">
+              <img src="https://media.discordapp.net/attachments/714872125017817170/774360727481221200/Frontside_Frozen_Zacian_V2_Shiny.gif?ex=66bbb9a0&is=66ba6820&hm=5d5aeceac549bac4a7008804886af8c188f91cd7034e654a2247842c19f616ba&=&width=140&height=140" alt="תמונה של עיגול גדול 1" />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+            <div class="circle">
+              <img
+                src="https://media.discordapp.net/attachments/714872125017817170/774360695202250802/Shiny_Frozen_Rapid_Strike_V2_Frontside.gif?ex=66bbb998&is=66ba6818&hm=d84da6b950b7b22f58ea2994f97f847c369b5a536a8b31af2e84750be668479e&=&width=375&height=187"
+                alt="תמונה של עיגול גדול 2"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+            <div class="circle">
+              <img
+                src="https://media.discordapp.net/attachments/714872125017817170/774360702676500550/Shiny_Frozen_Necrozma_Frontside.gif?ex=66bbb99a&is=66ba681a&hm=0f29983ae4f5ea16988ea41af7f7dcbdd37bea41cb5e1d50b458aa3677cb8cc9&=&width=375&height=187"
+                alt="תמונה של עיגול גדול 3"
+              />
+              <p class="circle-text" style="color: #db1300">שלב זה נעול</p>
+              <img
+                src="https://cdn-icons-png.flaticon.com/128/483/483408.png"
+                alt="תמונה קטנה"
+                class="small-image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="CoverPage.html" class="button">ראשי</a>
+    <div class="top-left-text">
+      <p>מתקפת האיוונט: Snow storm, 160 קרח, מתקפה פיזית</p>
+      <p>שם האיוונט: איוונט הקרח</p>
+      <p>שם סדרת הנכחדים: frozen</p>
+    </div>
+          <div class="top-left-text second">מכניקת האיוונט:</div>
+          <div class="top-left-text third">
+            דמויות חדשות למשחק (החוקרים מסיפור האיוונט). יהיה ניתן להשיג אותן במהלך האיוונט (הדגמתי את זה פה)
+<div style="display: flex; align-items: center;">
+    <img src="https://archives.bulbagarden.net/media/upload/thumb/8/86/Violet_Turo.png/263px-Violet_Turo.png" alt="פרופסור טורו" width="98" />
+    <img src="https://archives.bulbagarden.net/media/upload/thumb/0/0d/Scarlet_Sada.png/300px-Scarlet_Sada.png" alt="פרופסור סאדה" width="108" />
+</div>
+
+
+    </div>
+<a href="#" class="button2" id="skip-button" onclick="skipAction()" style="display:none;">דלג</a>
+
+<button id="skip-button" style="display: none;" onclick="skipAction()">דלג</button>
+
+<div id="message-box" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; border: 1px solid #007bff; padding: 20px; border-radius: 5px; text-align: center;">
+  <img id="message-img" src="" alt="תמונה" style="max-width: 100px; margin-bottom: 10px;">
+  <p id="message-text"></p>
+  <button onclick="closeMessage()">סגור</button>
+</div>
+<div id="confirm-box" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; border: 1px solid #007bff; padding: 20px; border-radius: 5px; text-align: center;">
+  <p>האם אתה בטוח שברצונך לדלג על השלב בתמורה ל-X זהב?</p>
+  <button onclick="confirmSkip()">אישור</button>
+  <button onclick="cancelSkip()">ביטול</button>
+</div>
+
+<script>
+let tryButtonInNewPosition = false;
+let lastMessageWasKey = false;
+
+function showMessage() {
+  const messages = [
+    { text: "קיבלת מפתח", img: "https://cdn-icons-gif.flaticon.com/7920/7920899.gif" },
+    { text: "נכשל", img: "https://cdn-icons-gif.flaticon.com/15766/15766774.gif" }
+  ];
+  const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+  setTimeout(function() {
+    document.getElementById('message-text').innerText = randomMessage.text;
+    document.getElementById('message-img').src = randomMessage.img;
+    document.getElementById('message-box').style.display = 'block';
+
+    const tryButton = document.getElementById('try-button');
+    if (randomMessage.text === "נכשל") {
+      document.getElementById('skip-button').style.display = 'inline-block';
+      tryButton.innerText = 'נסה שוב';
+      tryButton.style.width = '32px'; // הרחבת רוחב כפתור ל-32px
+      tryButton.style.transform = 'translate(-50%, -50%) translateX(24px)'; // הזזת הכפתור ימינה
+      lastMessageWasKey = false;
+    } else if (randomMessage.text === "קיבלת מפתח") {
+      updateSecondAndThirdCircle();
+      moveTryButtonToThirdCircle(); // העברת הכפתור למרכז העיגול השלישי
+      tryButton.innerText = 'נסה';
+      tryButton.style.width = '32px'; // הרחבת רוחב כפתור ל-32px
+      document.getElementById('skip-button').style.display = 'none'; // הסתרת כפתור דלג
+      tryButtonInNewPosition = true;
+      lastMessageWasKey = true;
+    }
+  }, 600);
+}
+
+function closeMessage() {
+  document.getElementById('message-box').style.display = 'none';
+}
+
+function skipAction() {
+    // הסתרת תיבת ההודעה והצגת תיבת האישור
+    document.getElementById('message-box').style.display = 'none';
+    document.getElementById('confirm-box').style.display = 'block';
+
+    // (מחקנו את הקוד שמזיז את כפתור דלג למרכז העיגול)
+}
+
+function confirmSkip() {
+  document.getElementById('confirm-box').style.display = 'none'; // הסתרת תיבת ההודעה
+  updateSecondAndThirdCircle();
+  moveTryButtonToThirdCircle(); // העברת הכפתור למרכז העיגול השלישי
+  document.getElementById('try-button').innerText = 'נסה'; // החזרת כיתוב כפתור נסה ל"נסה"
+  document.getElementById('try-button').style.width = '32px'; // הרחבת רוחב כפתור ל-32px
+  tryButtonInNewPosition = true;
+  lastMessageWasKey = true;
+
+  // עדכון העיגול הרביעי
+  updateFourthCircle();
+}
+
+function cancelSkip() {
+  document.getElementById('confirm-box').style.display = 'none'; // הסתרת תיבת ההודעה
+  document.getElementById('skip-button').style.display = 'none'; // הסתרת כפתור דלג
+
+  moveTryButtonToThirdCircle(); // העברת הכפתור למרכז העיגול השלישי
+  const tryButton = document.getElementById('try-button');
+  tryButton.style.position = 'absolute'; // הגדרת המיקום ל-absolute
+  tryButton.style.transform = 'translate(-50%, -50%)'; // החזרת הזזה לערך המקורי
+  tryButton.style.display = 'block'; // לוודא שהכפתור מוצג
+  tryButton.innerText = 'נסה'; // החזרת כיתוב כפתור נסה ל"נסה"
+  tryButton.style.width = '32px'; // הרחבת רוחב כפתור ל-32px
+  tryButtonInNewPosition = false;
+}
+
+function moveTryButtonToThirdCircle() {
+  const thirdCircle = document.querySelectorAll('.circle')[2];
+  if (thirdCircle) {
+    const rect = thirdCircle.getBoundingClientRect();
+    const tryButton = document.getElementById('try-button');
+    tryButton.style.position = 'absolute';
+    tryButton.style.top = `${rect.top + window.scrollY + rect.height / 2}px`;
+    tryButton.style.left = `${rect.left + window.scrollX + rect.width / 2}px`;
+    tryButton.style.transform = 'translate(-50%, -50%)'; // החזרת כפתור למרכז
+    tryButton.style.display = 'block'; // לוודא שהכפתור מוצג
+    console.log('Try button moved to:', tryButton.style.top, tryButton.style.left);
+  }
+}
+
+function updateSecondAndThirdCircle() {
+  // עדכון העיגול השני
+  const secondCircle = document.querySelectorAll('.circle')[1];
+  if (secondCircle) {
+    secondCircle.querySelector('.circle-text').innerText = '!שלב הושלם';
+    secondCircle.querySelector('.small-image').src = 'https://cdn-icons-png.flaticon.com/128/190/190411.png';
+    secondCircle.querySelector('.circle-text').style.color = '#00bd18';
+  }
+
+  // עדכון העיגול השלישי
+  const thirdCircle = document.querySelectorAll('.circle')[2];
+  if (thirdCircle) {
+    thirdCircle.querySelector('.circle-text').innerText = '0/30 הושגו';
+    thirdCircle.querySelector('.circle-text').style.color = '#00cddb';
+    thirdCircle.querySelector('.small-image').src = 'https://cdn-icons-png.flaticon.com/128/13114/13114870.png';
+  }
+
+  // הסתרת כפתור דלג
+  document.getElementById('skip-button').style.display = 'none';
+}
+
+function updateFourthCircle() {
+  // עדכון העיגול הרביעי
+  const fourthCircle = document.querySelectorAll('.circle')[3];
+  if (fourthCircle) {
+    fourthCircle.querySelector('.circle-text').innerText = '0/30 הושגו';
+    fourthCircle.querySelector('.circle-text').style.color = '#ffaa00';
+    fourthCircle.querySelector('.small-image').src = 'https://cdn-icons-png.flaticon.com/128/2913/2913410.png';
+  }
+}
+
+document.getElementById('try-button').onclick = function() {
+  if (tryButtonInNewPosition) {
+    showMessage();
+    if (lastMessageWasKey) {
+      setTimeout(updateFourthCircle, 1200); // עיכוב כדי שההודעה תופיע לפני עדכון העיגול הרביעי
+    }
+    tryButtonInNewPosition = false;
+    lastMessageWasKey = false; // איפוס המצב אחרי פעולה
+  } else {
+    showMessage(); // תהליך ברירת המחדל כאשר כפתור "נסה" לא במיקום החדש
+  }
+};
+
+function positionSkipButton() {
+    const tryButton = document.getElementById('try-button');
+    const skipButton = document.getElementById('skip-button');
+    
+    if (tryButton && skipButton) {
+        const tryButtonRect = tryButton.getBoundingClientRect();
+        
+        // חישוב מיקום כפתור "דלג" כך שיהיה 30% שמאלה מכפתור "נסו"
+        const skipButtonLeft = tryButtonRect.left - (tryButtonRect.width * 0.8); // שינוי ל-30% שמאלה
+        const skipButtonTop = tryButtonRect.top + (tryButtonRect.height / 2) - (skipButton.offsetHeight / 2) - 11; // הגבהה ב-10 פיקסלים
+        
+        // הגדרת מיקום כפתור "דלג"
+        skipButton.style.position = 'absolute'; // ודא שהכפתור ממוקם באופן אבסולוטי
+        skipButton.style.left = `${skipButtonLeft}px`;
+        skipButton.style.top = `${skipButtonTop}px`;
+        skipButton.style.display = 'block'; // הצגת הכפתור אם הוא מוסתר
+    }
+}
+
+// קריאה לפונקציה כדי למקם את הכפתור כאשר העמוד נטען
+window.onload = function() {
+    positionSkipButton();
+    document.getElementById('skip-button').style.display = 'none';
+};
+
+
+
+</script>
+  </body>
+</html>

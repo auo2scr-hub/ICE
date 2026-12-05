@@ -1,0 +1,273 @@
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איוונט הקרח</title>
+        <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/14262/14262152.png">
+  <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+                           background-image: url('https://th.bing.com/th/id/OIG3.b65iD6pH3Sd09DDAY_cO?pid=ImgGn');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            position: relative; /* מאפשר את המיקום היחסי של הכפתור */
+            display: flex;
+            width: 80%;
+            max-width: 1200px;
+            height: 500px;
+            background-color: #fff;
+            border: 2px solid #ccc;
+             direction: rtl; /* קובע שהטקסט ייכתב מימין לשמאל */
+        }
+
+        .image-section {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .text-section {
+            flex: 1;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* עיצוב הכפתור */
+        .button {
+            position: absolute;
+            top: -50px; /* מרחק מהקצה העליון של המלבן */
+            right: 0px; /* מרחק מהקצה הימני של המלבן */
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    .hidden {
+    display: none;
+}
+
+
+/* עיצוב הכפתור להצגת מילה מבולבלת */
+#showWordBtn {
+    position: absolute;
+    top: 90%;
+    right: 20%; /* שומר מרחק מהקצה הימני של המלבן */
+    transform: translateY(-20%); /* ממקם את הכפתור במרכז האנכי של המלבן */
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+  .word-box {
+    position: fixed;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff;
+    padding: 33px;
+    border: 4px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+    
+  #showWordBtn:hover {
+    background-color: #0056b3;
+}
+
+  #submitGuessBtn {
+        position: absolute;
+        bottom: 3px; /* מרחק מהתחתית של התיבה */
+        left: 50%;
+        transform: translateX(-50%); /* ממרכז את הכפתור אופקית */
+        padding: 5px 10px; /* הקטנת שטח הכפתור */
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 14px; /* הקטנת גודל הפונט */
+    }
+
+    #submitGuessBtn:hover {
+        background-color: #0056b3;
+    }
+    #guessInput{
+       padding: 12px;
+      font-Weight: bold;
+    }
+  /* עיצוב כפתור האיקס */
+.close-btn {
+    position: absolute;
+    top: 7px; /* מרחק מהקצה העליון של התיבה */
+    right: 10px; /* מרחק מהקצה השמאלי של התיבה */
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff0000; /* צבע האיקס כשהכפתור מואר */
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="text-section">
+            <!-- הוסף את הטקסט שלך כאן -->
+            <p class="textBeforeCorrectGuess">פרופסור טורו ופרופסור סארה, שני חוקרי פוקימונים מפורסמים, עברו לאחרונה למעבדה חדשה וגדולה יותר. המעבדה הייתה מצויידת במכשור מתקדם, וכל שנותר להם לפני שיוכלו להמשיך במלאכתם היה לסדר את החפצים השונים שהביאו איתם.</p>
+
+          <p class="textBeforeCorrectGuess">באחד הימים, בעודם מסדרים את אחד מארונות המסמכים הישנים שהביאו איתם מהמעבדה הקודמת, נתקל פרופסור טורו במגירה עיקשת שלא הסכימה להיפתח. פרופסור טורו קרא לפרופסור סארה שתבוא לעזור לו, ולאחר משיכות רבות, המגירה נפתחה בפתאומיות וכל המסמכים שהיו בתוכה התפזרו ברחבי החדר.</p>
+          <p class="textBeforeCorrectGuess">זוג הפרופסורים החלו לאסוף את הדפים לערמה מסודרת, כשלפתע נתקלה פרופסור סארה בדף שנראה אחרת משאר הדפים. הדף הזה היה ישן, בלוי וצהבהב, וסמלים רבים כיסו אותו. פרופסור סארה קראה לפרופסור טורו להסתכל על הדף ושאלה אותו האם הוא יכול לפענח מה אומרים הסמלים. פרופסור טורו, שכבר משהיה ילד אהב להתעסק עם חידות ולפצח צפנים ישב שעות ארוכות ליד הדף, ולבסוף הצליח להחליף את כל הסמלים באותיות מודרניות. אלא שהייתה רק בעיה אחת- המילים שיצאו, לא היו מובנות. </p>
+          <p class="textBeforeCorrectGuess">הפרופסורים המיואשים לא ידעו מה הם יוכלו עוד לעשות על מנת להבין את המסר שבדף, ולכן החליטו לפנות אל ליגת הפוקימונים שיעזרו להם בכך. האם תוכלו לגלות את המסר החבוי בדף? </p>
+          <p id="textAfterCorrectGuess1" class="textAfterCorrectGuess hidden">הצלחתם לגלות את המסר שהסתרר בדף, כל הכבוד!</p>
+          <p id="textAfterCorrectGuess1" class="textAfterCorrectGuess hidden">הפרופסורים שמעו שהצלחתם ולא האמינו שעליתם על זה כל כך מהר, בעוד שהם ניסו שעות ולא הצליחו.</p>
+
+
+      <button id="showWordBtn" class="button">הצג חידה</button>
+  </div>
+        <div class="image-section">
+            <!-- הוסף את התמונה שלך כאן -->
+            <img src="https://cdn.glitch.global/b4692355-832d-4a06-91db-2ffed137fcf2/OIG1.webp?v=1722599531630" alt="תמונה">
+        </div>
+      
+<div id="wordBox" class="word-box hidden">
+      <button id="closeWordBox" class="close-btn">×</button>
+
+    <p id="scrambledWord">לורם</p>
+    <input type="text" id="guessInput" placeholder="מהו המסר המסתרר בדף?">
+    <button id="submitGuessBtn" class="submitGuessBtn">נסה</button>
+</div>
+
+
+ <a href="journey.html" class="button">התקדמות במסע</a>
+    </div>
+  
+  <script>
+const showWordBtn = document.getElementById('showWordBtn');
+const submitGuessBtn = document.getElementById('submitGuessBtn');
+const scrambledWord = document.getElementById('scrambledWord');
+const guessInput = document.getElementById('guessInput');
+
+const sentence = 'ליגת הפוקימונים';
+
+function scrambleWord(word) {
+    let scrambled;
+    do {
+        scrambled = word.split('').sort(() => 0.5 - Math.random()).join('');
+    } while (scrambled === word);
+    return scrambled;
+}
+
+function scrambleSentence(sentence) {
+    return sentence.split(' ').map(scrambleWord).join(' ');
+}
+
+
+showWordBtn.addEventListener('click', () => {
+    scrambledWord.textContent = scrambleSentence(sentence);
+    scrambledWord.style.color = 'GREEN'; // 
+scrambledWord.style.fontSize = '24px'; // הגדרת גודל הטקסט
+scrambledWord.style.fontWeight = 'bold'; // הגדרת הטקסט כמודגש
+    document.getElementById('wordBox').classList.remove('hidden');
+});
+submitGuessBtn.addEventListener('click', () => {
+    const userGuess = guessInput.value.trim();
+
+    if (userGuess === sentence) {
+        scrambledWord.textContent = 'כל הכבוד!';
+        scrambledWord.style.color = 'black'; // צבע הטקסט לאחר ניחוש נכון
+        document.querySelectorAll('.textAfterCorrectGuess').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.textBeforeCorrectGuess').forEach(el => el.classList.add('hidden'));
+
+        // הסתרת כפתור "הצג חידה"
+        showWordBtn.classList.add('hidden');
+
+        // יצירת אלמנט פסקה עם התשובה הנכונה
+        const correctAnswerDisplay = document.createElement('p');
+        correctAnswerDisplay.textContent = `המסר שהסתרר בדף: ${sentence}`;
+        correctAnswerDisplay.style.position = 'absolute'; // הגדרת המיקום כabsolute
+        correctAnswerDisplay.style.top = '90%'; // מיקום התשובה כמו הכפתור
+        correctAnswerDisplay.style.right = '20%'; // מיקום התשובה כמו הכפתור
+        correctAnswerDisplay.style.transform = 'translateY(-20%)'; // התאמת מיקום אנכי
+        correctAnswerDisplay.style.fontSize = '16px';
+        correctAnswerDisplay.style.color = 'black';
+        correctAnswerDisplay.style.textAlign = 'center';
+
+        // הוספת התשובה לתוך הקונטיינר
+        const container = document.querySelector('.container');
+        container.appendChild(correctAnswerDisplay);
+
+        // הסתרת תיבת המילה המבולבלת לאחר 3 שניות
+        setTimeout(() => {
+            document.getElementById('wordBox').classList.add('hidden');
+        }, 1800); // 3000 מילי-שניות = 3 שניות
+        
+        // הסתרת הודעת השגיאה אם קיימת
+        const errorMessage = document.querySelector('.error-message');
+        if (errorMessage) {
+            errorMessage.remove();
+        }
+    } else {
+        // בודק אם קיימת הודעת שגיאה קיימת
+        let errorMessage = document.querySelector('.error-message');
+        
+        if (!errorMessage) {
+            // יצירת הודעה חדשה אם לא קיימת כזו
+            errorMessage = document.createElement('p');
+            errorMessage.classList.add('error-message');
+            errorMessage.style.color = 'red';
+            errorMessage.style.fontSize = '16px';
+            errorMessage.style.fontWeight = 'bold';
+            errorMessage.style.textAlign = 'center';
+            scrambledWord.parentElement.insertBefore(errorMessage, scrambledWord);
+        }
+        
+        // עדכון הודעת השגיאה
+        errorMessage.textContent = 'נסה שנית!';
+    }
+});
+
+const closeWordBoxBtn = document.getElementById('closeWordBox');
+closeWordBoxBtn.addEventListener('click', () => {
+    document.getElementById('wordBox').classList.add('hidden');
+});
+
+
+</script>
+</body>
+</html>
